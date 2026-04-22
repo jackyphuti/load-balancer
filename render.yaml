@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: layer4-load-balancer
+    env: docker
+    plan: starter
+    autoDeploy: true
+    healthCheckPath: /
+    envVars:
+      - key: DISABLE_METRICS_SERVER
+        value: "true"

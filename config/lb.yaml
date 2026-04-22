@@ -1,0 +1,38 @@
+listen:
+  host: 0.0.0.0
+  port: 8080
+
+metrics:
+  host: 127.0.0.1
+  port: 9090
+
+shutdown:
+  drain_timeout_seconds: 10
+
+timeouts:
+  connect_timeout_seconds: 3
+  read_timeout_seconds: 15
+  write_timeout_seconds: 15
+
+circuit_breaker:
+  failure_threshold: 3
+  open_for_seconds: 30
+
+sticky:
+  enabled: true
+  header: x-session-id
+
+tls:
+  enabled: false
+  cert_file: certs/server.crt
+  key_file: certs/server.key
+
+backends:
+  - host: 127.0.0.1
+    port: 8001
+    weight: 3
+    t: true
+  - host: 127.0.0.1
+    port: 8002
+    weight: 1
+    t: false
